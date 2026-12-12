@@ -11,6 +11,8 @@ settings.local.json
 *.jks
 *.pem
 *.key
+*.p12
+*.pfx
 
 # Local tooling
 node_modules/
