@@ -13,7 +13,7 @@ jobs:
       - name: Fetch the commit
         run: |
           git init -q .
-          git fetch -q --depth=1 "https://github.com/${GITHUB_REPOSITORY}" "${GITHUB_REF}"
+          git fetch -q --depth=1 "https://github.com/${GITHUB_REPOSITORY}" "${GITHUB_SHA}"
           git checkout -q FETCH_HEAD
       - name: Test the gate
         run: python3 -m unittest discover -s tests -v

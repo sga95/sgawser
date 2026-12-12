@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Gate workflow: fetches the exact commit of the run (`GITHUB_SHA`) instead of the branch name (`GITHUB_REF`), so the job tests the commit GitHub shows. Permissions unchanged.
 - Gate: file names are compared without regard to letter case, and `*.pfx` joins the reserved names (`*.p12` and `*.pfx` are now in `.gitignore` too). Text files are also scanned for three secret shapes (a private key block, a GitHub token, an AWS access key id); the gate prints the file and line, never the value. Tests added, including one that runs the gate on this repository. `docs/gate.md` updated.
 - Security policy: wrong or unsafe advice in `docs/` counts as a vulnerability. GitHub's private vulnerability reporting becomes the preferred channel once the owner switches it on; until then the mailbox stays the channel. Dependency list: the GitHub row says so.
 - Guide, small corrections: after installing, switch "Install unknown apps" off again for the browser or file manager used; the secure DNS row says that while it is off the network operator sees every site name; the Safe Browsing row is marked unverified, to skip if the setting is absent, and no longer says both "already off" and "set it"; with password saving off, use a password manager you trust; the PCAPdroid check says that it switches off the reader's own VPN until they turn it back on, and that with secure DNS some rows may show only an address (to verify against PCAPdroid's docs).

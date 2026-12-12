@@ -22,7 +22,7 @@ python3 -m unittest discover -s tests -v
 python3 tools/gate.py
 ```
 
-The same two commands run on every pull request and on every push to `main` (`.github/workflows/gate.yml`). The workflow uses no third-party action: it fetches the commit with plain git and has no permissions and no secrets.
+The same two commands run on every pull request and on every push to `main` (`.github/workflows/gate.yml`). The workflow uses no third-party action: it fetches with plain git the exact commit of the run (`GITHUB_SHA`, not a branch name that could move meanwhile) and has no permissions and no secrets.
 
 ## Limits
 
