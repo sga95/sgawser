@@ -1,5 +1,7 @@
 # sgawser on Android, phase 1: Cromite set up to be as quiet as its settings allow
 
+> **Out of date since 2026-11-24.** This page was last checked on 2026-11-10. By its own rule (end of "Know this before installing" below), a check date more than 14 days old means nobody has checked since. Every fact below must be checked again before you follow the guide, starting with Cromite's releases page. If there is still no release newer than v153.0.8010.37, the ten week limit described below has already passed.
+
 Status: draft, not yet verified. sgawser, before it is a build, is a profile: a documented setup of Cromite for Android, plus a ten minute check anyone can run on their own phone. No binary.
 
 The checklist is written from Cromite's documentation, not from a run, and Cromite's settings move between versions. Every row stays a claim until the emulator lab measurement of Cromite (first run, defaults, trackers, private tab, uninstall) confirms it; this page is updated with the measured results and the Cromite version they apply to.
@@ -11,7 +13,11 @@ The checklist is written from Cromite's documentation, not from a run, and Cromi
 Limit: on most phones Google's Play Protect still checks every app you install, and may tell Google about it or warn you. Do not switch it off for this guide. Cromite's files are hosted on GitHub, which belongs to Microsoft.
 
 1. Easiest: install the F-Droid app from f-droid.org and add Cromite's repository to it (the link is on Cromite's page). F-Droid then checks each download and offers updates. By hand: on Cromite's releases page download the file named `arm64_ChromePublic.apk` (for almost every phone since 2016). Do not take the `SystemWebView` files: they are a different thing. Never from Google Play: Cromite is not there.
-2. If you installed through F-Droid, skip this step: F-Droid checks the download itself. If you downloaded the file by hand, the releases page shows a SHA-256 value next to each file: compare it on a computer (on Windows: `certutil -hashfile <file> SHA256`). This catches a damaged or swapped download; it proves nothing if the releases page itself was tampered with. This guide names no phone app for this step yet.
+2. Before installing, check each download against a value published somewhere else. This guide copies no value: look each one up where it is named. On a computer, `apksigner verify --print-certs <file>` (it comes with Google's Android build tools and needs Java) prints a line `Signer #1 certificate SHA-256 digest`: that is the value to compare, ignoring letter case, spaces and colons.
+   - The F-Droid app: compare that line with the SHA-256 fingerprint of the certificate that signs it, which F-Droid publishes on f-droid.org (which page is to be checked there; make sure the value is for the app's signing certificate and not for another key).
+   - Cromite's repository, when you add it to F-Droid: F-Droid shows the repository's fingerprint (where depends on the F-Droid version). Compare it with the fingerprint Cromite publishes in its own README on GitHub. The repository is served from www.cromite.org and the README from GitHub, two separate sources. After that F-Droid checks each Cromite download itself.
+   - The Cromite file downloaded by hand: compare that line with the certificate SHA-256 that Cromite publishes (where is to be checked on Cromite's GitHub pages). Limit: the file and that value both come from GitHub under the same account, so this catches a file signed by someone else, not a takeover of the account. The SHA-256 shown next to each file on the releases page is a different value: it sits on the same page as the file, so it only proves that the file was not damaged on the way (on Windows: `certutil -hashfile <file> SHA256`).
+   - Without a computer, or if you cannot find the published value: this download is not verified against a second source. This guide names no phone app for these checks yet. Android refuses a later update signed by another key, so the check matters most on the first install.
 3. Install. Android asks to allow installs from that source once.
 
 ## 2. The checklist
