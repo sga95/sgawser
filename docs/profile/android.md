@@ -1,6 +1,6 @@
 # sgawser on Android, phase 1: Cromite set up to be as quiet as its settings allow
 
-> **Out of date since 2026-11-24.** This page was last checked on 2026-11-10. By its own rule (end of "Know this before installing" below), a check date more than 14 days old means nobody has checked since. Every fact below must be checked again before you follow the guide, starting with Cromite's releases page. If there is still no release newer than v153.0.8010.37, the ten week limit described below has already passed.
+> **Do not install it for now (checked on 2026-12-25).** Cromite's latest release was still v153.0.8010.37 of 15 September 2026, more than fourteen weeks old. The ten week limit described below has passed, so this page does not recommend Cromite until a newer release is out. The rest of the page was last checked on 2026-11-10: check it again before you follow it.
 
 Status: draft, not yet verified. sgawser, before it is a build, is a profile: a documented setup of Cromite for Android, plus a ten minute check anyone can run on their own phone. No binary.
 
