@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Guide: the notice at the top now says not to install Cromite for now. Its latest release was still v153.0.8010.37 of 15 September 2026 when its releases page was read on 2026-12-25, past the ten week limit the guide describes.
 - Gate workflow: fetches the exact commit of the run (`GITHUB_SHA`) instead of the branch name (`GITHUB_REF`), so the job tests the commit GitHub shows. Permissions unchanged.
 - Gate: file names are compared without regard to letter case, and `*.pfx` joins the reserved names (`*.p12` and `*.pfx` are now in `.gitignore` too). Text files are also scanned for three secret shapes (a private key block, a GitHub token, an AWS access key id); the gate prints the file and line, never the value. Tests added, including one that runs the gate on this repository. `docs/gate.md` updated.
 - Security policy: wrong or unsafe advice in `docs/` counts as a vulnerability. GitHub's private vulnerability reporting becomes the preferred channel once the owner switches it on; until then the mailbox stays the channel. Dependency list: the GitHub row says so.
